@@ -310,10 +310,13 @@ export default function ProdutosPage() {
     setIsSavingCategories(true);
     setError(null);
     try {
+      // Parte do que está salvo agora (não da cópia de quando a tela abriu),
+      // para não desfazer o que foi mudado em Minha Loja ou em outro aparelho.
+      const fresh = await apiFetch<StoreAdminResponse>(`${orgPath}/store`, { accessToken });
       const saved = await apiFetch<StoreAdminResponse>(`${orgPath}/store`, {
         method: "PUT",
         accessToken,
-        body: JSON.stringify({ ...storeSettings, ...patch }),
+        body: JSON.stringify({ ...fresh.settings, ...patch }),
       });
       setStoreSettings({ ...saved.settings, categories: saved.settings.categories ?? [] });
       refreshPublicStoreCache(saved.slug);

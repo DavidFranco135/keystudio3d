@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Ping API no Firebase
         continue-on-error: true
-        run: curl -fsS --max-time 60 https://us-central1-niklaus3d.cloudfunctions.net/api/api/v1/health
+        run: curl -fsS --max-time 60 https://api-r4x5wktcva-uc.a.run.app/api/v1/health
 
       - name: Ping Render (como antes)
         continue-on-error: true

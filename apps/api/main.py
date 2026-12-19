@@ -94,7 +94,10 @@ def _call_asgi_via_wsgi_environ(environ: dict) -> tuple[bytes, int, list[tuple[s
     invoker="public",
     memory=options.MemoryOption.GB_1,
     timeout_sec=300,
-    min_instances=1,
+    # 0 = sem servidor ligado 24h (era 1, ~R$ 55/mes parado). Para a 1a visita
+    # nao ficar lenta, o GitHub Actions chama /api/v1/health a cada 5 min
+    # (.github/workflows/keep-alive.yml) e a API continua "acordada" de graca.
+    min_instances=0,
     secrets=_SECRETS,
 )
 def api(req: https_fn.Request) -> https_fn.Response:
